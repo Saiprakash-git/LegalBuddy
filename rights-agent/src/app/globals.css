@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ *  Know Your Rights — legal / civic-rights theme
+ *  Palette: ink navy + warm parchment + brass/gold accent
+ * ------------------------------------------------------------------ */
+:root {
+  --parchment: #f6f1e7;
+  --parchment-2: #efe7d6;
+  --ink: #1c2740;      /* deep navy */
+  --ink-2: #2b3a5c;
+  --brass: #a67c34;    /* legal gold */
+  --brass-2: #c39a54;
+  --foreground: #1a2233;
+  --muted: #5b6478;
+  --card: #fffdf9;
+  --border: #e4dcc9;
+}
+
+@theme inline {
+  --color-parchment: var(--parchment);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink-2);
+  --color-brass: var(--brass);
+  --color-brass2: var(--brass-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-brdr: var(--border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
+}
+
+body {
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(166, 124, 52, 0.10), transparent 60%),
+    linear-gradient(180deg, var(--parchment) 0%, var(--parchment-2) 100%);
+  background-attachment: fixed;
+}
+
+.font-serif { font-family: var(--font-serif), Georgia, serif; }
+
+/* thin ruled underline used under the brand + section labels */
+.rule-brass {
+  background: linear-gradient(90deg, transparent, var(--brass) 20%, var(--brass) 80%, transparent);
+}
+
+/* subtle scrollbar */
+.chat-scroll::-webkit-scrollbar { width: 8px; }
+.chat-scroll::-webkit-scrollbar-thumb { background: rgba(28,39,64,0.18); border-radius: 999px; }
+.chat-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* --- Markdown ("prose") styling for assistant messages --- */
+.md { font-size: 0.925rem; line-height: 1.65; color: var(--foreground); }
+.md > :first-child { margin-top: 0; }
+.md > :last-child { margin-bottom: 0; }
+.md h1, .md h2, .md h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 1.05em 0 0.4em;
+}
+.md h1 { font-size: 1.15rem; }
+.md h2 { font-size: 1.06rem; }
+.md h3 { font-size: 0.98rem; }
+.md p { margin: 0.55em 0; }
+.md strong { color: var(--ink); font-weight: 650; }
+.md em { color: var(--ink-2); }
+.md a { color: var(--brass); text-decoration: underline; text-underline-offset: 2px; }
+.md a:hover { color: var(--ink); }
+.md ul, .md ol { margin: 0.5em 0; padding-left: 1.25rem; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md li { margin: 0.25em 0; }
+.md li::marker { color: var(--brass); }
+.md blockquote {
+  border-left: 3px solid var(--brass);
+  padding-left: 0.85rem;
+  margin: 0.7em 0;
+  color: var(--muted);
+  font-style: italic;
+}
+.md code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.85em;
+  background: rgba(28,39,64,0.06);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.md pre {
+  background: rgba(28,39,64,0.06);
+  padding: 0.75rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.7em 0;
+}
+.md pre code { background: transparent; padding: 0; }
+.md hr { border: none; border-top: 1px solid var(--border); margin: 1em 0; }
+.md table { border-collapse: collapse; margin: 0.7em 0; font-size: 0.86rem; }
+.md th, .md td { border: 1px solid var(--border); padding: 0.35rem 0.6rem; text-align: left; }
+.md th { background: rgba(166,124,52,0.10); font-weight: 600; }
